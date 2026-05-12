@@ -1,131 +1,138 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Check, Star } from "lucide-react";
+import { Check } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+const plans = [
+  {
+    name: "Basic",
+    price: "Free",
+    period: "",
+    description: "For smallholder farmers getting started",
+    features: [
+      "7-day weather forecast",
+      "5 SMS alerts per month",
+      "1 farm location",
+      "Basic crop & livestock tracking",
+      "Shona & English support",
+    ],
+    popular: false,
+    cta: "Get Started",
+  },
+  {
+    name: "Farmer Pro",
+    price: "$5",
+    period: "/mo",
+    description: "Full coverage for serious farmers",
+    features: [
+      "14-day forecast with hourly detail",
+      "Unlimited SMS & WhatsApp alerts",
+      "Up to 5 farm locations",
+      "Crop & livestock advisories",
+      "Vaccination & health reminders",
+      "Historical weather data",
+      "Priority support",
+    ],
+    popular: true,
+    cta: "Start Free Trial",
+  },
+  {
+    name: "Commercial",
+    price: "$25",
+    period: "/mo",
+    description: "For commercial farms and agri-businesses",
+    features: [
+      "Everything in Farmer Pro",
+      "Unlimited farm locations",
+      "API access",
+      "Custom alert thresholds",
+      "Yield & herd analytics",
+      "Dedicated account manager",
+    ],
+    popular: false,
+    cta: "Contact Sales",
+  },
+];
 
 const PricingSection = () => {
-  const plans = [
-    {
-      name: "Basic",
-      price: "Free",
-      period: "",
-      description: "For smallholder farmers getting started",
-      features: [
-        "7-day weather forecast",
-        "Basic SMS alerts (5/month)",
-        "1 farm location",
-        "Shona & English support",
-        "Community forum access",
-      ],
-      popular: false,
-      cta: "Get Started Free",
-    },
-    {
-      name: "Farmer Pro",
-      price: "$5",
-      period: "/month",
-      description: "For serious farmers wanting full coverage",
-      features: [
-        "14-day forecast with hourly detail",
-        "Unlimited SMS & WhatsApp alerts",
-        "Up to 5 farm locations",
-        "Crop-specific advisories",
-        "Historical weather data",
-        "Priority support",
-      ],
-      popular: true,
-      cta: "Start 14-Day Trial",
-    },
-    {
-      name: "Commercial",
-      price: "$25",
-      period: "/month",
-      description: "For commercial farms and agri-businesses",
-      features: [
-        "Everything in Farmer Pro",
-        "Unlimited farm locations",
-        "API access for integration",
-        "Custom alert thresholds",
-        "Yield correlation analytics",
-        "Dedicated account manager",
-      ],
-      popular: false,
-      cta: "Contact Sales",
-    },
-  ];
+  const navigate = useNavigate();
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <Badge variant="outline" className="mb-4">
-            Simple Pricing
-          </Badge>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Plans for Every Farm Size
+    <section id="pricing" className="py-20 md:py-28 bg-[hsl(38_40%_96%)]">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <h2 className="text-h2 text-foreground mb-4">
+            Simple, transparent pricing
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Start free with essential features. Upgrade as your needs grow.
-            All prices in USD, payable via EcoCash, bank transfer, or card.
+          <p className="text-body max-w-lg mx-auto">
+            Start free. Upgrade when you need more. Payable via EcoCash, bank
+            transfer, or card.
           </p>
         </div>
 
-        {/* Pricing Cards */}
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-3 max-w-5xl mx-auto">
+        {/* Cards */}
+        <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {plans.map((plan) => (
-            <Card
+            <div
               key={plan.name}
-              className={`relative ${plan.popular
-                  ? "border-2 border-primary shadow-lg md:scale-105"
-                  : "border-border"
-                }`}
+              className={`rounded-xl border p-6 flex flex-col transition-shadow duration-200 ${
+                plan.popular
+                  ? "border-primary bg-white ring-1 ring-primary/10 shadow-md"
+                  : "border-border bg-white shadow-sm hover:shadow-md"
+              }`}
             >
+              {/* Popular indicator — subtle */}
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge className="gap-1">
-                    <Star className="w-3 h-3" />
-                    Most Popular
-                  </Badge>
-                </div>
+                <span className="text-xs font-medium text-primary mb-4">
+                  Most popular
+                </span>
               )}
-              <CardHeader className="text-center pt-8">
-                <CardTitle className="text-xl text-foreground">{plan.name}</CardTitle>
-                <div className="mt-4">
-                  <span className="text-4xl font-bold text-foreground">{plan.price}</span>
-                  <span className="text-muted-foreground">{plan.period}</span>
-                </div>
-                <p className="text-sm text-muted-foreground mt-2">{plan.description}</p>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <ul className="space-y-3">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span className="text-sm text-foreground">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  className="w-full mt-6"
-                  variant={plan.popular ? "default" : "outline"}
-                >
-                  {plan.cta}
-                </Button>
-              </CardContent>
-            </Card>
+
+              <h3 className="font-semibold text-foreground text-lg">
+                {plan.name}
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1 mb-4">
+                {plan.description}
+              </p>
+
+              <div className="mb-6">
+                <span className="text-3xl font-semibold text-foreground tracking-tight">
+                  {plan.price}
+                </span>
+                {plan.period && (
+                  <span className="text-sm text-muted-foreground">
+                    {plan.period}
+                  </span>
+                )}
+              </div>
+
+              <ul className="space-y-3 mb-8 flex-1">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-foreground">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button
+                className="w-full rounded-lg"
+                variant={plan.popular ? "default" : "outline"}
+                onClick={() => navigate("/register")}
+              >
+                {plan.cta}
+              </Button>
+            </div>
           ))}
         </div>
 
-        {/* Enterprise Note */}
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground">
-            Need a custom solution for NGOs or government programs?{" "}
-            <a href="#" className="text-primary font-medium hover:underline">
-              Contact us for enterprise pricing
-            </a>
-          </p>
-        </div>
+        {/* Enterprise note */}
+        <p className="text-center text-sm text-muted-foreground mt-10">
+          Need a custom solution for NGOs or government programs?{" "}
+          <a href="#" className="text-primary hover:underline">
+            Contact us
+          </a>
+        </p>
       </div>
     </section>
   );

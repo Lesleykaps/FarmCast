@@ -133,11 +133,10 @@ export function FarmerProvider({ children }: { children: ReactNode }) {
                     setUser(session.user);
                     await loadFarmerProfile(session.user.id);
                 } else {
-                    // No session, check localStorage for offline access
-                    const stored = localStorage.getItem(STORAGE_KEY);
-                    if (stored) {
-                        setFarmer(JSON.parse(stored));
-                    }
+                    // No valid session — clear any stale cached data
+                    // localStorage is only a performance cache, not an auth bypass
+                    localStorage.removeItem(STORAGE_KEY);
+                    setFarmer(null);
                 }
             } catch (error) {
                 console.error("Failed to initialize auth:", error);

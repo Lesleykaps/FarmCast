@@ -1,19 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Cloud, Leaf, LogOut, User } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import { useFarmer } from "@/context/FarmerContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const { isAuthenticated, farmer, logout } = useFarmer();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const handleLogout = async () => {
-    if (isLoggingOut) return; // Prevent double-click
+    if (isLoggingOut) return;
     if (!isAuthenticated) {
-      // Already logged out, just navigate
       navigate("/");
       return;
     }
@@ -29,27 +35,41 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        isScrolled
+          ? "bg-background/95 backdrop-blur-md border-b border-border"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary">
-              <Cloud className="w-5 h-5 text-primary-foreground" />
-              <Leaf className="w-4 h-4 text-primary-foreground -ml-1" />
-            </div>
-            <span className="font-serif text-xl font-bold text-foreground">FarmCast</span>
+          {/* Logo — text-based, no icon */}
+          <Link
+            to="/"
+            className="font-serif text-xl text-foreground tracking-tight"
+          >
+            FarmCast
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a
+              href="#features"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+            >
               Features
             </a>
-            <a href="#how-it-works" className="text-muted-foreground hover:text-foreground transition-colors">
-              How It Works
+            <a
+              href="#pricing"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+            >
+              Pricing
             </a>
-            <a href="#faq" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a
+              href="#faq"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+            >
               FAQ
             </a>
           </div>
@@ -58,25 +78,39 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <User className="w-4 h-4" />
-                  <span>{farmer?.username || farmer?.fullName || "User"}</span>
-                </div>
+                <span className="text-sm text-muted-foreground">
+                  {farmer?.username || farmer?.fullName || "User"}
+                </span>
                 <Link to="/dashboard">
-                  <Button variant="outline" size="sm">Dashboard</Button>
+                  <Button variant="ghost" size="sm" className="rounded-lg">
+                    Dashboard
+                  </Button>
                 </Link>
-                <Button variant="ghost" size="sm" onClick={handleLogout} disabled={isLoggingOut}>
-                  <LogOut className="w-4 h-4 mr-1" />
-                  {isLoggingOut ? "Logging out..." : "Logout"}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="rounded-lg text-muted-foreground"
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                >
+                  <LogOut className="w-4 h-4" />
                 </Button>
               </>
             ) : (
               <>
                 <Link to="/login">
-                  <Button variant="ghost">Login</Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="rounded-lg text-muted-foreground hover:text-foreground"
+                  >
+                    Log in
+                  </Button>
                 </Link>
                 <Link to="/register">
-                  <Button>Get Started</Button>
+                  <Button size="sm" className="rounded-lg">
+                    Get Started
+                  </Button>
                 </Link>
               </>
             )}
@@ -84,49 +118,66 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 -mr-2 text-foreground"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-4">
-              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+          <div className="md:hidden pb-6 pt-2 animate-fade-in">
+            <div className="flex flex-col gap-1">
+              <a
+                href="#features"
+                className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
                 Features
               </a>
-              <a href="#how-it-works" className="text-muted-foreground hover:text-foreground transition-colors">
-                How It Works
+              <a
+                href="#pricing"
+                className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
+                Pricing
               </a>
-              <a href="#faq" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a
+                href="#faq"
+                className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
                 FAQ
               </a>
-              <div className="flex flex-col gap-2 pt-4 border-t border-border">
+              <div className="mt-4 pt-4 border-t border-border flex flex-col gap-2">
                 {isAuthenticated ? (
                   <>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                      <User className="w-4 h-4" />
-                      <span>{farmer?.username || farmer?.fullName || "User"}</span>
-                    </div>
-                    <Link to="/dashboard">
-                      <Button className="w-full" variant="outline">Dashboard</Button>
+                    <Link to="/dashboard" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full rounded-lg" variant="outline">
+                        Dashboard
+                      </Button>
                     </Link>
-                    <Button className="w-full" variant="ghost" onClick={handleLogout} disabled={isLoggingOut}>
-                      <LogOut className="w-4 h-4 mr-1" />
-                      {isLoggingOut ? "Logging out..." : "Logout"}
+                    <Button
+                      className="w-full rounded-lg"
+                      variant="ghost"
+                      onClick={handleLogout}
+                      disabled={isLoggingOut}
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      {isLoggingOut ? "Logging out..." : "Log out"}
                     </Button>
                   </>
                 ) : (
                   <>
-                    <Link to="/login">
-                      <Button className="w-full" variant="outline">Login</Button>
+                    <Link to="/login" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full rounded-lg" variant="outline">
+                        Log in
+                      </Button>
                     </Link>
-                    <Link to="/register">
-                      <Button className="w-full">Get Started</Button>
+                    <Link to="/register" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full rounded-lg">Get Started</Button>
                     </Link>
                   </>
                 )}
@@ -140,4 +191,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

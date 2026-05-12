@@ -1,151 +1,145 @@
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, MessageSquare, Phone, Bell, Cloud, Leaf, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CloudSun, Droplets, Thermometer } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import heroImage from "@/assets/hero-farmland.jpg";
 
 const HeroSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative min-h-screen flex items-center pt-16">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Zimbabwean farmland with maize crops"
-          className="w-full h-full object-cover"
+    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+      {/* Decorative background — warm radial gradient + dot pattern */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,hsl(142_40%_96%),transparent)]" />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, hsl(0 0% 0%) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/60 to-foreground/30" />
       </div>
 
-      {/* Content */}
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left: Main Content */}
-          <div className="max-w-xl">
-            <Badge className="mb-6 bg-primary/20 text-primary-foreground border-primary/30 hover:bg-primary/30">
-              🌍 Trusted by 10,000+ Zimbabwean farmers
-            </Badge>
+      <div className="max-w-6xl mx-auto px-6 relative">
+        {/* Hero content — centered, typographic */}
+        <div className="max-w-3xl mx-auto text-center">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight leading-[1.08] text-foreground mb-6 animate-fade-in-up">
+            Know your weather.
+            <br />
+            Protect your{" "}
+            <span className="text-primary">harvest</span>.
+          </h1>
 
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6">
-              Your Smart Partner for{" "}
-              <span className="text-primary">Weather-Smart Farming</span>
-            </h1>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10 animate-fade-in-up animation-delay-100">
+            Hyper-localized forecasts, AI-powered advisories for crops and
+            livestock, and early warning alerts for Zimbabwean farmers — via
+            SMS, WhatsApp, or app.
+          </p>
 
-            <p className="text-lg text-primary-foreground/80 mb-8 leading-relaxed">
-              FarmCast delivers hyper-localized weather forecasts with automated farming advisories, helping you reduce crop losses and increase yields through a smarter, data-driven approach to agriculture.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-8">
-              <Button size="lg" className="text-base gap-2 bg-primary hover:bg-primary/90" onClick={() => navigate("/register")}>
-                Start Free Trial
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="text-base bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
-              >
-                Book a Demo
-              </Button>
-            </div>
-
-            {/* Delivery Channels */}
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-2 bg-background/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <MessageSquare className="w-5 h-5 text-chart-2" />
-                <span className="text-primary-foreground text-sm">WhatsApp</span>
-              </div>
-              <div className="flex items-center gap-2 bg-background/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Phone className="w-5 h-5 text-chart-1" />
-                <span className="text-primary-foreground text-sm">SMS</span>
-              </div>
-              <div className="flex items-center gap-2 bg-background/10 backdrop-blur-sm px-4 py-2 rounded-full">
-                <Bell className="w-5 h-5 text-chart-4" />
-                <span className="text-primary-foreground text-sm">Push Alerts</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Info Card */}
-          <div className="hidden lg:block">
-            <Card className="bg-background/95 backdrop-blur-md shadow-2xl border-0 overflow-hidden">
-              <CardContent className="p-8">
-                {/* Card Header */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary">
-                    <Cloud className="w-6 h-6 text-primary-foreground" />
-                    <Leaf className="w-5 h-5 text-primary-foreground -ml-2" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">FarmCast</h3>
-                    <p className="text-sm text-muted-foreground">Weather-Smart Farming Platform</p>
-                  </div>
-                </div>
-
-                {/* Features List */}
-                <div className="space-y-4 mb-8">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium text-foreground">Ward-Level Forecasts</p>
-                      <p className="text-sm text-muted-foreground">Hyper-localized weather data for your exact farming location</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium text-foreground">Smart Crop Advisories</p>
-                      <p className="text-sm text-muted-foreground">AI-powered recommendations for planting, irrigation, and harvesting</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium text-foreground">Early Warning Alerts</p>
-                      <p className="text-sm text-muted-foreground">Get notified 48hrs before frost, drought, or heavy rainfall</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium text-foreground">Works Offline</p>
-                      <p className="text-sm text-muted-foreground">Access critical data even without internet connectivity</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border">
-                  <div className="text-center">
-                    <p className="text-2xl font-bold text-primary">92%</p>
-                    <p className="text-xs text-muted-foreground">Forecast Accuracy</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-2xl font-bold text-primary">48h</p>
-                    <p className="text-xs text-muted-foreground">Alert Lead Time</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-2xl font-bold text-primary">10k+</p>
-                    <p className="text-xs text-muted-foreground">Active Farmers</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-16 animate-fade-in-up animation-delay-200">
+            <Button
+              size="lg"
+              className="rounded-lg text-base px-8 gap-2 shadow-md"
+              onClick={() => navigate("/register")}
+            >
+              Get Started Free
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-lg text-base text-muted-foreground"
+              onClick={() => {
+                document
+                  .getElementById("how-it-works")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              See how it works
+            </Button>
           </div>
         </div>
 
-        {/* Language Support - Bottom */}
-        <div className="mt-12 flex items-center justify-center gap-2 text-sm text-primary-foreground/60">
-          <span>Available in:</span>
-          <span className="font-medium text-primary-foreground">English</span>
-          <span>•</span>
-          <span className="font-medium text-primary-foreground">Shona</span>
-          <span>•</span>
-          <span className="font-medium text-primary-foreground">Ndebele</span>
+        {/* Mini dashboard preview — floating cards */}
+        <div className="max-w-2xl mx-auto animate-fade-in-up animation-delay-300">
+          <div className="relative">
+            {/* Main preview card */}
+            <div className="rounded-2xl border border-border bg-card shadow-lg p-5">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-2 h-2 rounded-full bg-primary" />
+                <span className="text-xs font-medium text-muted-foreground">
+                  Live Dashboard Preview
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="rounded-lg bg-muted/60 p-3">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Thermometer className="w-3.5 h-3.5 text-primary" />
+                    <span className="text-[10px] text-muted-foreground font-medium">
+                      TEMPERATURE
+                    </span>
+                  </div>
+                  <p className="text-lg font-semibold text-foreground">28°C</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Feels like 30°C
+                  </p>
+                </div>
+                <div className="rounded-lg bg-muted/60 p-3">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Droplets className="w-3.5 h-3.5 text-blue-500" />
+                    <span className="text-[10px] text-muted-foreground font-medium">
+                      RAIN CHANCE
+                    </span>
+                  </div>
+                  <p className="text-lg font-semibold text-foreground">72%</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Tomorrow
+                  </p>
+                </div>
+                <div className="rounded-lg bg-muted/60 p-3">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <CloudSun className="w-3.5 h-3.5 text-amber-500" />
+                    <span className="text-[10px] text-muted-foreground font-medium">
+                      FORECAST
+                    </span>
+                  </div>
+                  <p className="text-lg font-semibold text-foreground">7-Day</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Ward-level
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating notification card */}
+            <div className="absolute -right-4 -bottom-6 md:-right-8 md:-bottom-8 rounded-xl border border-border bg-card shadow-lg p-3 max-w-[200px] animate-fade-in animation-delay-500">
+              <div className="flex items-start gap-2">
+                <div className="w-1.5 rounded-full h-8 bg-amber-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-[11px] font-medium text-foreground">
+                    Frost Warning
+                  </p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Lows of 3°C expected Thu
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Trust bar */}
+        <div className="text-center mt-16 animate-fade-in-up animation-delay-400">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <p className="text-sm font-medium text-foreground">
+              10,000+ farmers across all 10 provinces
+            </p>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Harare, Bulawayo, Manicaland, Masvingo, Midlands & more
+          </p>
         </div>
       </div>
     </section>
